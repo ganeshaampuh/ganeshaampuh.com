@@ -1,5 +1,5 @@
 import {
-  type IconType,
+  SiAnthropic,
   SiDocker,
   SiMysql,
   SiNextdotjs,
@@ -13,47 +13,68 @@ import {
   SiTypescript,
   SiVuedotjs,
 } from '@icons-pack/react-simple-icons'
+import {
+  BookOpen,
+  Bot,
+  FlaskConical,
+  MessageSquareText,
+  Plug,
+} from 'lucide-react'
+import type { ComponentType } from 'react'
 
-const SKILLS: { field: string; skills: { skill: string; icon: IconType }[] }[] =
+type Icon = ComponentType<{ size?: number; title?: string; className?: string }>
+
+const SKILLS: { field: string; skills: { skill: string; icon: Icon }[] }[] =
   [
     {
       field: 'Frontend',
       skills: [
-        { skill: 'typescript', icon: SiTypescript },
-        { skill: 'vue', icon: SiVuedotjs },
-        { skill: 'react', icon: SiReact },
-        { skill: 'tailwind', icon: SiTailwindcss },
-        { skill: 'nextjs', icon: SiNextdotjs },
-        { skill: 'nuxt', icon: SiNuxtdotjs }
+        { skill: 'TypeScript', icon: SiTypescript },
+        { skill: 'Vue', icon: SiVuedotjs },
+        { skill: 'React', icon: SiReact },
+        { skill: 'Tailwind CSS', icon: SiTailwindcss },
+        { skill: 'Next.js', icon: SiNextdotjs },
+        { skill: 'Nuxt', icon: SiNuxtdotjs },
       ],
     },
     {
       field: 'Backend',
       skills: [
         {
-          skill: 'nodejs',
+          skill: 'Node.js',
           icon: SiNodedotjs,
         },
         {
-          skill: 'redis',
+          skill: 'Redis',
           icon: SiRedis,
         },
         {
-          skill: 'postgresql',
+          skill: 'PostgreSQL',
           icon: SiPostgresql,
         },
         {
-          skill: 'mysql',
+          skill: 'MySQL',
           icon: SiMysql,
         },
         {
-          skill: 'nginx',
+          skill: 'Nginx',
           icon: SiNginx,
         },
         {
-          skill: 'docker',
+          skill: 'Docker',
           icon: SiDocker,
         },
+      ],
+    },
+    {
+      field: 'AI',
+      skills: [
+        { skill: 'Claude Code', icon: SiAnthropic },
+        { skill: 'AI Agents', icon: Bot },
+        { skill: 'Agent Skills', icon: BookOpen },
+        { skill: 'MCP', icon: Plug },
+        { skill: 'Prompt Engineering', icon: MessageSquareText },
+        { skill: 'Testing with AI', icon: FlaskConical },
       ],
     },
   ]

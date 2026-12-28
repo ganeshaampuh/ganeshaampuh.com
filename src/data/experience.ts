@@ -10,13 +10,13 @@ const PAST_ROLES: {
     company: 'The Feast',
     role: 'Senior Frontend Engineer',
     description:
-      'Working on FMH V10, responsible to optimize performance and maintain code quality',
+      'Working on FMH V10, responsible for optimizing performance and maintaining code quality.',
     startDate: 'Feb 2025',
     endDate: 'Present',
     achievements: [
-      'Implement chunks on frontend bundle to reduce load times using dynamic import and manual chunks',
-      'Implement husky to running linter on commit for manage code quality',
-      'Implement define-async-component to enables lazy loading of components, reducing initial bundle size.',
+      'Split the frontend bundle into chunks with dynamic imports and manual chunks to reduce load times',
+      'Set up Husky to run the linter on every commit and keep code quality consistent',
+      'Used defineAsyncComponent to lazy-load components, reducing the initial bundle size',
     ],
   },
   {
@@ -40,20 +40,20 @@ const PAST_ROLES: {
     startDate: 'April 2021',
     endDate: 'March 2023',
     achievements: [
-      'Lead a team of 3 frontend engineers',
-      'Implemented a single-page application for the storefront and seller dashboard to increase speed of pages by 70%',
+      'Led a team of 3 frontend engineers',
+      'Implemented a single-page application for the storefront and seller dashboard to increase page speed by 70%',
     ],
   },
   {
     company: 'TRYS',
     role: 'Web Developer',
     description:
-      'Involved in creating company profile websites. Contributed to TRYS extensive brand portfolio, which includes well-names like Wuling, Telon Lang, and So Good.',
+      'Involved in creating company profile websites. Contributed to TRYS’s extensive brand portfolio, which includes well-known names like Wuling, Telon Lang, and So Good.',
     startDate: 'May 2016',
     endDate: 'Oct 2018',
     achievements: [
       'Developed the test drive feature for Wuling’s website, contributing to GIIAS 2016 with a 0% error rate',
-      ' Executed a microsite campaign for the Telon Lang brand, incorporating SEO best practices which improved search engine rankings, leading to over 1,200 organic visits within the first month.',
+      'Executed a microsite campaign for the Telon Lang brand, incorporating SEO best practices which improved search engine rankings, leading to over 1,200 organic visits within the first month',
     ],
   },
 ]

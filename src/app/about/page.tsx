@@ -1,20 +1,19 @@
+import Page from '@/components/page'
 import Skills from '@/components/sections/skills'
 
 export default function About() {
   return (
-    <div className="font-base">
-      <h1 className="mb-8 text-2xl font-heading sm:text-4xl">About</h1>
+    <Page>
+      <h1 className="display text-[clamp(2.5rem,8vw,5.5rem)]">About</h1>
 
-      <div className="mb-10 text-base sm:text-lg">
-        <p>
-          Software Engineer at Mekari with 9 years of experience, specializing
-          in creating beautiful, fast, and scalable website user experiences.
-          Experienced in building single-page applications using Vue.js and
-          React.js.
-        </p>
-      </div>
+      <p className="mt-8 max-w-[62ch] text-lg leading-relaxed">
+        Software Engineer at The Feast with 10 years of experience, specializing
+        in creating beautiful, fast, and scalable website user experiences.
+        Experienced in building single-page applications using Vue.js and
+        React.js.
+      </p>
 
       <Skills />
-    </div>
+    </Page>
   )
 }

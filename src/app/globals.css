@@ -2,35 +2,198 @@
 @tailwind components;
 @tailwind utilities;
 
-* {
-  padding: 0;
-  margin: 0;
-  box-sizing: border-box;
+/* Neubrutalism, after neubrutalism.com: flat loud colours, thick outlines,
+   hard shadows without blur, square corners. */
+:root {
+  --page: 255 253 245;
+  --surface: 255 255 255;
+  --ink: 0 0 0;
 }
 
-body {
-  @apply dark:bg-darkBg bg-bg;
+.dark {
+  --page: 20 19 26;
+  --surface: 31 30 40;
+  --ink: 243 243 246;
 }
 
-body {
-  --sb-track-color: #ffffff;
-  --sb-thumb-color: #000000;
+/* The yellow hero looks the same in both themes. */
+.hero {
+  --surface: 255 255 255;
+  --ink: 0 0 0;
 }
 
-body::-webkit-scrollbar {
-  width: 16px;
+.hero ::selection {
+  background: black;
+  color: white;
 }
 
-body::-webkit-scrollbar-track {
-  background: var(--sb-track-color);
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
 
-body::-webkit-scrollbar-thumb {
-  background: var(--sb-thumb-color);
-}
-
-@supports not selector(::-webkit-scrollbar) {
   body {
-    scrollbar-color: var(--sb-thumb-color) var(--sb-track-color);
+    @apply bg-page text-ink;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-grotesk font-bold;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  mark {
+    @apply bg-yellow font-semibold text-black;
+    padding: 0.05em 0.3em;
+    border-bottom: 2px solid black;
+  }
+
+  ::selection {
+    @apply bg-yellow text-black;
+  }
+
+  :focus-visible {
+    outline: 3px solid rgb(var(--ink));
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* The poster voice: page titles and the logo only */
+  .display {
+    @apply font-display font-extrabold uppercase;
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+  }
+
+  /* Small label in the typewriter face */
+  .tag {
+    @apply inline-block border-2 border-ink px-2 py-0.5 font-mono text-sm;
+  }
+
+  /* Anything you can press: it lifts on hover and sinks into its shadow. */
+  .press {
+    --depth: 5px;
+    @apply border-3 border-ink font-grotesk font-bold;
+    box-shadow: var(--depth) var(--depth) 0 0 rgb(var(--ink));
+    transition:
+      transform 0.1s ease,
+      box-shadow 0.1s ease;
+  }
+
+  .press-sm {
+    --depth: 3px;
+  }
+
+  @media (hover: hover) {
+    .press:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: calc(var(--depth) + 2px) calc(var(--depth) + 2px) 0 0
+        rgb(var(--ink));
+    }
+  }
+
+  .press:active {
+    transform: translate(var(--depth), var(--depth));
+    box-shadow: none;
+  }
+}
+
+/* Doomscroll: the agent broke something */
+.jolt {
+  animation: wiggle 0.15s linear 2;
+}
+
+/* Doomscroll: the next post snaps into view, and the thumb that did it */
+.post {
+  animation: post 0.16s ease-out;
+}
+
+.flick {
+  animation: flick 0.2s ease-out;
+}
+
+/* Doomscroll: the agent works on a step for as long as --life */
+.work {
+  animation: work var(--life) linear both;
+}
+
+.blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 3.2s infinite;
+}
+
+.report {
+  animation: arrive 0.25s ease-out;
+}
+
+@keyframes wiggle {
+  25% {
+    transform: translateX(-3px) rotate(-1.5deg);
+  }
+  75% {
+    transform: translateX(3px) rotate(1.5deg);
+  }
+}
+
+@keyframes post {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes flick {
+  40% {
+    transform: translate(-4px, -26px) rotate(-8deg);
+  }
+}
+
+@keyframes work {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes blink {
+  0%,
+  94%,
+  100% {
+    transform: none;
+  }
+  97% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .jolt,
+  .post,
+  .flick,
+  .blink,
+  .report {
+    animation: none;
+  }
+
+  .press {
+    transition: none;
   }
 }

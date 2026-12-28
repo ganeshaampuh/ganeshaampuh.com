@@ -10,40 +10,33 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        main: '#FD9745',
-        mainAccent: '#fc7303', // not needed for shadcn components
-        overlay: 'rgba(0,0,0,0.8)',
+        // Values live in globals.css and switch with the theme.
+        page: 'rgb(var(--page) / <alpha-value>)',
+        surface: 'rgb(var(--surface) / <alpha-value>)',
+        ink: 'rgb(var(--ink) / <alpha-value>)',
 
-        // light mode
-        bg: '#fff4e0',
-        text: '#000',
-        border: '#000',
-
-        // dark mode
-        darkBg: '#272933',
-        darkText: '#eeefe9',
-        darkBorder: '#000',
-        secondaryBlack: '#212121', // opposite of plain white, not used pitch black because borders and box-shadows are that color
+        // Loud in both themes. Text on top of these is always black.
+        yellow: '#ffd23f',
+        pink: '#ff6b6b',
+        blue: '#74b9ff',
+        green: '#88d498',
       },
-      borderRadius: {
-        base: '5px',
+      borderWidth: {
+        3: '3px',
       },
       boxShadow: {
-        light: '4px 4px 0px 0px #000',
-        dark: '4px 4px 0px 0px #000',
+        sm: '3px 3px 0 0 rgb(var(--ink))',
+        DEFAULT: '5px 5px 0 0 rgb(var(--ink))',
+        lg: '8px 8px 0 0 rgb(var(--ink))',
       },
-      translate: {
-        boxShadowX: '4px',
-        boxShadowY: '4px',
-        reverseBoxShadowX: '-4px',
-        reverseBoxShadowY: '-4px',
-      },
-      fontWeight: {
-        base: '500',
-        heading: '700',
+      fontFamily: {
+        display: ['var(--font-syne)', 'sans-serif'],
+        grotesk: ['var(--font-grotesk)', 'sans-serif'],
+        sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
+        mono: ['var(--font-mono)', 'monospace'],
       },
       screens: {
-        w450: { raw: '(max-width: 450px)' },
+        coarse: { raw: '(pointer: coarse)' },
       },
     },
   },

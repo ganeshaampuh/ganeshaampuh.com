@@ -1,12 +1,14 @@
+import Page from '@/components/page'
 import { Link } from 'next-view-transitions'
 import BLOG_POSTS from '@/data/blog'
 
 export default function BlogPage() {
   return (
-    <div className="font-base">
-      <h1 className="text-2xl font-heading sm:text-4xl">Blog</h1>
-      <p className="mt-2 text-base sm:text-lg">
-        Thoughts on frontend development, performance, and engineering best practices.
+    <Page>
+      <h1 className="display text-[clamp(2.5rem,8vw,5.5rem)]">Blog</h1>
+      <p className="mt-6 text-lg">
+        Thoughts on frontend development, performance, and engineering best
+        practices.
       </p>
 
       <div className="mt-10 space-y-8">
@@ -14,19 +16,16 @@ export default function BlogPage() {
           <Link
             key={post.slug}
             href={`/blog/${post.slug}`}
-            className="block rounded-base border-2 border-border p-5 transition-all hover:translate-x-1 hover:translate-y-1 hover:shadow-light dark:border-darkBorder dark:hover:shadow-dark"
+            className="press block bg-surface p-5 sm:p-7"
           >
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="text-xl font-heading sm:text-2xl">{post.title}</h2>
+              <h2 className="text-2xl">{post.title}</h2>
             </div>
-            <p className="mt-1 text-sm opacity-70">{post.date}</p>
-            <p className="mt-3 text-base">{post.excerpt}</p>
+            <p className="mt-1 font-mono text-sm font-normal">{post.date}</p>
+            <p className="mt-3 font-sans font-normal">{post.excerpt}</p>
             <div className="mt-4 flex flex-wrap gap-2">
               {post.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="rounded-base border-2 border-border px-3 py-1 text-sm dark:border-darkBorder"
-                >
+                <span key={tag} className="tag font-normal">
                   {tag}
                 </span>
               ))}
@@ -34,6 +33,6 @@ export default function BlogPage() {
           </Link>
         ))}
       </div>
-    </div>
+    </Page>
   )
 }

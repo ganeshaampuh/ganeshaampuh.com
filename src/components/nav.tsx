@@ -5,45 +5,42 @@ import { usePathname } from 'next/navigation'
 import clsx from 'clsx'
 import { ThemeSwitcher } from './theme-switcher'
 
+const LINKS = [
+  { path: '/', text: 'Home' },
+  { path: '/about', text: 'About' },
+  // { path: '/blog', text: 'Blog' },
+]
+
 export default function Nav() {
   const path = usePathname()
 
-  const links = [
-    {
-      path: '/',
-      text: 'Home',
-    },
-    {
-      path: '/about',
-      text: 'About',
-    },
-    // {
-    //   path: '/blog',
-    //   text: 'Blog',
-    // },
-  ]
-
   return (
-    <div className="fixed left-0 top-5 z-50 w-full">
-      <nav className="text-text border-border dark:border-darkBorder shadow-light dark:shadow-dark mx-auto flex w-max gap-5 rounded-base border-2 bg-main p-2.5 px-5 text-sm font-base sm:text-base w450:gap-4">
-        {links.map((link) => {
-          return (
-            <Link
-              key={link.path}
-              className={clsx(
-                'hover:border-border dark:hover:border-darkBorder rounded-base border-2 px-2 py-1 transition-colors',
-                path === link.path
-                  ? 'border-border dark:border-darkBorder'
-                  : 'border-transparent',
-              )}
-              href={link.path}
-            >
-              {link.text}
-            </Link>
-          )
-        })}
+    <header className="border-b-4 border-ink bg-surface">
+      <nav className="mx-auto flex h-[60px] max-w-[1184px] items-center gap-1 px-5 font-grotesk font-bold sm:gap-2 sm:px-8">
+        <Link
+          href="/"
+          aria-label="Ganesha Ampuh, home"
+          className="display mr-auto hidden text-sm sm:text-xl [@media(min-width:380px)]:block"
+        >
+          Ganesha
+        </Link>
+        {LINKS.map((link) => (
+          <Link
+            key={link.path}
+            href={link.path}
+            aria-current={path === link.path ? 'page' : undefined}
+            className={clsx(
+              'border-2 px-3 py-1.5 hover:bg-yellow hover:text-black',
+              path === link.path
+                ? 'border-ink bg-yellow text-black shadow-sm'
+                : 'border-transparent',
+            )}
+          >
+            {link.text}
+          </Link>
+        ))}
         <ThemeSwitcher />
       </nav>
-    </div>
+    </header>
   )
 }
