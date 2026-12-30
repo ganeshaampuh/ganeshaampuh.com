@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Inter, Space_Grotesk, Space_Mono, Syne } from 'next/font/google'
 import './globals.css'
+import GoogleAnalytics from '@/components/google-analytics'
 import Nav from '@/components/nav'
 import { ViewTransitions } from 'next-view-transitions'
 import { ThemeProvider } from '@/components/theme-provider'
@@ -47,6 +48,7 @@ export default function RootLayout({
             <Nav />
             <main>{children}</main>
           </ThemeProvider>
+          <GoogleAnalytics />
         </body>
       </html>
     </ViewTransitions>
