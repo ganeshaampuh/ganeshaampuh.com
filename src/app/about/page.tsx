@@ -1,5 +1,16 @@
+import type { Metadata } from 'next'
 import Page from '@/components/page'
 import Skills from '@/components/sections/skills'
+
+const title = 'About Ganesha Ampuh - Software Engineer'
+const description =
+  'Software Engineer at The Feast with 10 years of experience building fast, scalable websites and single-page applications with Vue.js and React.js.'
+
+export const metadata: Metadata = {
+  title,
+  description,
+  openGraph: { title, description, url: './', type: 'website' },
+}
 
 export default function About() {
   return (

@@ -5,6 +5,7 @@ import GoogleAnalytics from '@/components/google-analytics'
 import Nav from '@/components/nav'
 import { ViewTransitions } from 'next-view-transitions'
 import { ThemeProvider } from '@/components/theme-provider'
+import { SITE_URL } from '@/lib/utils'
 
 const syne = Syne({
   subsets: ['latin'],
@@ -29,10 +30,13 @@ const description =
   'Frontend software engineer building fast, scalable web applications. Comes with a game about scrolling while an AI agent does the work.'
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://ganeshaampuh.online'),
+  metadataBase: new URL(SITE_URL),
   title,
   description,
-  openGraph: { title, description, url: '/', type: 'website' },
+  // './' resolves to the address of the page being shown, so every page points
+  // to itself.
+  alternates: { canonical: './' },
+  openGraph: { title, description, url: './', type: 'website' },
 }
 
 export default function RootLayout({
